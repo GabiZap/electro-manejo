@@ -1,0 +1,82 @@
+body {
+    background-color: #605B51;
+}
+
+#cabeceraInicio ,#cabeceraHist {
+    background-color: #E6F082;
+    margin-left: 20%;
+    margin-right: 20%;
+    border-radius: 10px;
+    padding-top: 15px;
+    padding-bottom: 15px;
+}
+
+table {
+    font-size: 24px;
+    margin-bottom: 30px;
+    width: 100%;
+    word-wrap: break-word;
+    background-color: #D8D365;
+    border-style: solid;
+    border-color: #605B51;
+    border-width: 4px;
+    padding-bottom: 10px;
+}
+
+th {
+    padding-right: 28px;
+    padding-left: 28px;
+    border-style: solid;
+    word-wrap: break-word;
+
+}
+
+td {
+    background-color: rgb(241, 236, 187);
+    padding-right: 28px;
+    padding-left: 28px;
+    word-wrap: break-word;
+    border-spacing: 20px;
+}
+
+#formulario, #editFormulario  {
+    background-image: linear-gradient(to bottom,#D8D365, #947c59);
+    padding-right: 10%;
+    padding-left: 10%;
+    padding-bottom: 5%;
+    border-radius: 10px;
+    font-size: 18px;
+    font-weight: 600;
+    border-style: solid;
+    border-color: #353128;
+    border-width: 3px;
+}
+
+.nav-link {
+    justify-content: center;
+    color: #ffffff;
+}
+
+.navbar-nav .nav-link.active {
+    color: #fff6a4;
+}
+
+button {
+    background-color: #E6F082;
+    border-radius: 10px;
+    font-size: 20px;
+    font-weight: 600;
+    padding-right: 10px;
+    padding-left: 10px;
+    margin-top: 10px;
+    margin-right: 5px;
+    margin-left: 5px;
+}
+
+input, textarea, select {
+
+    border-radius: 10px;
+    background-color: #fffef2;
+    border-color: #605B51;
+    border-width: 2px;
+}

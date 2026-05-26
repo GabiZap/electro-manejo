@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trabajos</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-lg" style="background-color: #454040;">
+        <div class="container-fluid">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+                <div class="navbar-nav" style>
+                    <button type="button" onclick="mostrarInicio()">Inicio</button>
+                    <button type="button" onclick="mostrarHist()">Historial</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <header>
+
+    </header>
+
+    <main>
+        
+        <div id="pantallaAgregar">
+        <!-- tabla a editar-->
+        <div class="d-flex justify-content-center" id="cabeceraInicio">
+            <h1>Trabajos</h1>
+        </div>
+        <div class="container d-flex justify-content-center">
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Orden</th>
+                        <th>Nombre</th>
+                        <th>Electrodomestico</th>
+                        <th>Detalles</th>
+                        <th>Estado</th>
+                    </tr>
+                </thead>
+                <tbody id="tabla">
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Formulario para agregar-->
+
+        <div class="d-flex justify-content-center">
+            <form id="formulario" style="display: none;">
+                <h1>Agregar</h1>
+                
+                <label for="nombre">Nombre</label>
+                <div>
+                    <input type="text" id="nombre">
+                </div>
+
+                <label for="elec">Electrodomestico</label>
+                <div>
+                    <select name="Electrodomestico" id="elec">
+                        <option value="ventilador">ventilador</option>
+                        <option value="lavarropa">lavarropa</option>
+                        <option value="secarropa">secarropa</option>
+                        <option value="heladera">heladera</option>
+                        <option value="luz">luz</option>
+                    </select>
+                <!--<input type="text" id="elec"> --> 
+                </div>
+
+                <label for="detalles">Detalles</label>
+                <div>
+                    <textarea name="detalle" rows="5" cols="25" id="detalle"></textarea>
+                </div>
+                <label for="estado">Estado</label>
+                <div>
+                    <select name="estado" id="estado">
+                        <option value="Incompleto">Incompleto</option>
+                        <option value="En progreso">En progreso</option>
+                        <option value="Completo">Completo</option>
+                    </select>
+                </div>
+                <button type="button" onclick="agregarFila()">añadir</button>
+                <button type="button" onclick="cancelar()">Cancelar</button>
+            </form>
+        </div>
+
+
+        <!-- Formulario de edicion --> 
+
+        <div class="d-flex justify-content-center">
+            <form id="editFormulario" style="display: none;">
+                <h1>Editar</h1>
+                
+                <label for="nombreEdit">Nombre</label>
+                <div>
+                    <input type="text" id="nombreEdit">
+                </div>
+
+                <label for="elecEdit">Electrodomestico</label>
+                <div>
+                    <select name="Electrodomestico" id="elecEdit">
+                        <option value="ventilador">ventilador</option>
+                        <option value="lavarropa">lavarropa</option>
+                        <option value="secarropa">secarropa</option>
+                        <option value="heladera">heladera</option>
+                        <option value="luz">luz</option>
+                    </select>
+                </div>
+
+                <label for="detallesEdit">Detalles</label>
+                <div>
+                    <textarea name="detalle" rows="5" cols="25" id="detalleEdit"></textarea>
+                </div>
+                <label for="estado">Estado</label>
+                <div>
+                    <select name="estadoEdit" id="estadoEdit">
+                        <option value="Incompleto">Incompleto</option>
+                        <option value="En progreso">En progreso</option>
+                        <option value="Completo">Completo</option>
+                    </select>
+                </div>
+
+                <button type="button" onclick="editarFila()">cambiar</button>
+                <button type="button" onclick="cancelar()">Cancelar</button>
+            </form>
+        </div>
+
+        <!-- boton para agregar una fila-->
+
+        <div class="d-flex justify-content-center">
+            <button type="button" onclick="mostrarForm()">agregar</button>
+        </div>
+        </div>
+
+        <!--Pantalla de historial-->
+
+        <div id="pantallaHistorial" style="display: none;">
+        <div class="d-flex justify-content-center" id="cabeceraHist">
+            <h1>Historial</h1>
+        </div>
+            <div class="container d-flex justify-content-center">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nombre</th>
+                            <th>Electrodomestico</th>
+                            <th>Detalles</th>
+                            <th>Fecha y Hora</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaHist">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+    <footer> 
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <script src="function.js"></script>
+</body>
+</html>
