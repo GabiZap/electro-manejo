@@ -28,6 +28,7 @@ th {
     padding-left: 28px;
     border-style: solid;
     word-wrap: break-word;
+    max-width: 350px;
 
 }
 
@@ -37,6 +38,8 @@ td {
     padding-left: 28px;
     word-wrap: break-word;
     border-spacing: 20px;
+    font-weight: 600;
+    max-width: 350px;
 }
 
 #formulario, #editFormulario  {
