@@ -8,20 +8,30 @@ const fecha = new Date();
 
 function mostrarForm(){
     document.getElementById("formulario").style.display = "block";
+    document.getElementById("nombre").value = "";
+    document.getElementById("detalle").value = "";
 }
 
 function mostrarFormEdit(){
+    var task = taskArray[currentEdit];
+
     document.getElementById("editFormulario").style.display = "block";
+    document.getElementById("nombreEdit").value = task.nombre;
+    document.getElementById("elecEdit").value = task.elect;
+    document.getElementById("detalleEdit").value = task.detalle;
+    document.getElementById("estadoEdit").value = task.estado;
 }
 
 function mostrarHist(){
     document.getElementById("pantallaAgregar").style.display = "none";
     document.getElementById("pantallaHistorial").style.display = "block";
+    return;
 }
 
 function mostrarInicio(){
     document.getElementById("pantallaHistorial").style.display = "none";
     document.getElementById("pantallaAgregar").style.display = "block";
+    return;
 
 }
 //agregar una fila con columnas a la tabla usando valores del formulario
@@ -61,6 +71,7 @@ function editarFila() {
         task.detalle = document.getElementById("detalleEdit").value;
         task.estado = document.getElementById("estadoEdit").value;
 
+
         if (task.nombre == "" || task.detalle == ""){
 
             alert("campos vacios, ingrese algo");
@@ -69,7 +80,6 @@ function editarFila() {
 
         if (task.estado === "Completo") {
             taskCompleted.push(task);
-            console.log(taskCompleted);
             refreshTable();
             document.getElementById("editFormulario").style.display = "none";
         }
@@ -156,6 +166,17 @@ function refreshTable() {
             col2.innerHTML = task.elect;
             col3.innerHTML = task.detalle;
             col4.innerHTML = task.estado;
+
+            if (task.estado === "Incompleto") {
+                col4.style.color = "#d42b2b";
+            }
+            if (task.estado === "En progreso") {
+                col4.style.color = "#ce9f03";
+                
+            } 
+            if (task.estado === "Completo") {
+                col4.style.color = "#16a711";
+            }
             btn.innerText = "editar";
             btn2.innerText = "borrar";
 
